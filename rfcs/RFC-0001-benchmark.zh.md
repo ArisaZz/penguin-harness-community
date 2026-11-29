@@ -120,7 +120,11 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
   - `disk` — 分配的磁盘空间，单位为 GB（例如 `20`；不填代表不限制）。
   - `gpus` — 分配的 GPU 数量（`0` 表示不使用 GPU，正整数表示卡数；不填代表不限制）。
 
-4. 如果题目包含体积较大的原始数据或沙箱环境文件，请为该 Benchmark 准备一个独立的外部数据仓库，并在仓库中提供 `README.md` 说明文件。外部数据仓库既可以由贡献者自行创建，也可以联系社区委员会创建。同一个 Benchmark 的全量集与子集统一维护在同一个以该 Benchmark 完整名称命名的外部数据仓库中，仓库内部的数据组织形式不限。仓库地址可填在 `benchmark_config.toml` 的 `data_url` 字段中。具体某个 `<benchmark-id>` 使用哪些数据，在 `packages/<benchmark-id>/<task-id>/statement/README.md` 中通过固定 Commit 链接与运行说明来指定，只要 Agent 可以参考 `packages/<benchmark-id>/` 中的元信息自动拉取数据并运行该 Benchmark 即可。
+4. 如果题目包含体积较大的原始数据或沙箱环境文件，请为该 Benchmark 准备一个独立的外部数据仓库，并在仓库中提供 `README.md` 说明文件。外部数据仓库既可以由贡献者自行创建，也可以联系社区委员会创建。同一个 Benchmark 的全量集与子集统一维护在同一个以该 Benchmark 完整名称命名的外部数据仓库中，仓库内部的数据组织形式不限。仓库地址可填在 `benchmark_config.toml` 的 `data_url` 中，论文等参考来源可填在 `references` 中。
+
+   具体某个 `<benchmark-id>` 使用哪些外部数据、任务环境与评分文件，在 `statement/README.md` 或 `rubric/README.md` 中通过固定 Commit 链接与运行说明来指定。若涉及另行下载的数据集，请注明其上游版本。
+
+   [共享 Harbor 运行说明](https://github.com/Prism-Shadow/penguin-harness-benchmark/blob/main/README.md#running-a-task-for-agents)和 [PenguinHarness 适配器](https://github.com/Prism-Shadow/penguin-harness-benchmark/tree/main/agents)直接链接到 Benchmark 仓库的 `main` 分支。实验开始时需要记录适配器的实际 commit。
 
 ## 训练数据与 GDPevo 评估方法
 
@@ -131,6 +135,10 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
 2. **在 Leaderboard 层聚合取平均**：所有子基准测试集结果的算术平均值与标准差通过 [RFC-0005 Leaderboard](RFC-0005-leaderboard.zh.md) 中的表达式统一聚合计算。
 
 ## 变更记录
+
+### v1.3.1
+
+- 明确外部任务文件使用固定 Commit 链接的范围，要求注明另行下载数据集的上游版本，并约定共享 Harbor 运行说明与 PenguinHarness 适配器链接至 `main` 且在实验开始时记录适配器的实际 commit。
 
 ### v1.3.0
 
